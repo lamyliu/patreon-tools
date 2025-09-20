@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patreon 聊天记录获取器</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎭 Patreon 聊天记录获取器</h1>
+            <p>自动登录Patreon并获取指定聊天的最新消息</p>
+        </header>
+
+        <main>
+            <div class="card">
+                <h2>📋 操作步骤</h2>
+                <div class="steps">
+                    <div class="step">
+                        <span class="step-number">1</span>
+                        <div class="step-content">
+                            <h3>登录Patreon</h3>
+                            <p>点击下方按钮打开Patreon登录页面</p>
+                            <button id="loginBtn" class="btn btn-primary">🔐 打开Patreon登录</button>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">2</span>
+                        <div class="step-content">
+                            <h3>导航到指定聊天</h3>
+                            <p>登录成功后，点击按钮跳转到目标聊天页面</p>
+                            <button id="navigateBtn" class="btn btn-secondary" disabled>🚀 跳转到聊天页面</button>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">3</span>
+                        <div class="step-content">
+                            <h3>获取最新消息</h3>
+                            <p>在聊天页面中，点击按钮获取最新一条消息</p>
+                            <button id="getMessageBtn" class="btn btn-success" disabled>📨 获取最新消息</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>📊 状态监控</h2>
+                <div class="status-panel">
+                    <div class="status-item">
+                        <span class="status-label">登录状态:</span>
+                        <span id="loginStatus" class="status-value">未登录</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">页面状态:</span>
+                        <span id="pageStatus" class="status-value">等待操作</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">消息状态:</span>
+                        <span id="messageStatus" class="status-value">未获取</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>💬 最新消息</h2>
+                <div id="messageDisplay" class="message-display">
+                    <p class="placeholder">暂无消息数据</p>
+                </div>
+                <div class="message-actions">
+                    <button id="copyBtn" class="btn btn-outline" disabled>📋 复制消息</button>
+                    <button id="clearBtn" class="btn btn-outline">🗑️ 清空显示</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>⚙️ 配置信息</h2>
+                <div class="config-info">
+                    <div class="config-item">
+                        <label>目标聊天URL:</label>
+                        <input type="text" id="chatUrl" value="https://www.patreon.com/messages/364f954e2d834b12bcf4633fbf425c94?mode=user&tab=chats" readonly>
+                        <button id="copyUrlBtn" class="btn btn-small">复制</button>
+                    </div>
+                    <div class="config-item">
+                        <label>自动刷新间隔:</label>
+                        <select id="refreshInterval">
+                            <option value="5000">5秒</option>
+                            <option value="10000" selected>10秒</option>
+                            <option value="30000">30秒</option>
+                            <option value="60000">1分钟</option>
+                        </select>
+                    </div>
+                    <div class="config-item">
+                        <label>
+                            <input type="checkbox" id="autoRefresh"> 启用自动刷新
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>⚠️ 注意：此工具需要手动登录Patreon，请确保您有相应的访问权限</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
